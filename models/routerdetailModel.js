@@ -16,12 +16,12 @@ module.exports=(Sequelize,sequelize,DataTypes) =>
                  onUpdate: "CASCADE",
                 onDelete: "CASCADE",
             },
-            longitude:
+            longitudeFrom:
             {
                type:DataTypes.STRING(255),
                allowNull:true
             },
-            latitude:
+            latitudeFrom:
             {
                 type:DataTypes.STRING(255),
                 allowNull:true
@@ -51,6 +51,16 @@ module.exports=(Sequelize,sequelize,DataTypes) =>
             summary:
             {
                 type:DataTypes.TEXT("long"),
+                allowNull:true
+            },
+            longitudeTo:
+            {
+                type:DataTypes.STRING(225),
+                allowNull:true
+            },
+            latitudeTo:
+            {
+                type:DataTypes.STRING(225),
                 allowNull:true
             }
         },

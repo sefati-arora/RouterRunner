@@ -260,17 +260,18 @@ router:async(req,res) =>
 {
   try
   {
-   const userId=req.user.id;
-   const assigntask=req.body;
+   const {userId,assigntask}=req.user.id;
     const schema=Joi.object({
-      longitude:Joi.string().required(),
-      latitude:Joi.string().required(),
+      longitudeFrom:Joi.string().required(),
+      latitudeFrom:Joi.string().required(),
       Amount:Joi.number().required(),
       currentAmount:Joi.number().required(),
-      summary:Joi.string().required()
+      summary:Joi.string().required(),
+      longitudeTo:Joi.string().required(),
+      latitudeTo:Joi.string().required()
     });
     const payload=await helper.validationJoi(schema,req.body);
-    const{longitude,latitude,Amount,currentAmount,summary}=payload;
+    const{longitudeFrom,latitudeFrom,Amount,currentAmount,summary,longitudeTo,latitudeTo}=payload;
     const user=await Models.userModel.findOne({where:{id:userId}})
     if(!user)
     {
@@ -278,12 +279,14 @@ router:async(req,res) =>
     }
     const router=await Models.routerdetailModel.create({
         userId,
-       longitude,
-       latitude,
+       longitudeFrom,
+       latitudeFrom,
        assigntask,
        Amount,
        currentAmount,
-       summary
+       summary,
+       longitudeTo,
+       latitudeTo
     });
     return res.status(200).json({message:"ROUTER CREATED!!",router})
   }
