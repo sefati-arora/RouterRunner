@@ -16,5 +16,7 @@ Router.post('/deleteAccount',authentication,apiController.deleteAccount),
 Router.post('/faq',adminController.faq),
 Router.get('/getfaq',authentication,apiController.getfaq),
 Router.post('/router',authentication,apiController.router),
-Router.post('/task',authentication,adminController.task)
+Router.post('/task',authentication,adminController.task),
+Router.post('/editfaq',authentication,adminController.editfaq),
+Router.post('/clearfaq',authentication,adminController.clearfaq)
 module.exports=Router;

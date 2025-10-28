@@ -14,7 +14,7 @@ const otpManager = require("node-twillo-otp-manager")(
 
 module.exports=
 {
-     sidIdGenerateTwilio: async (req, res) => {
+sidIdGenerateTwilio: async (req, res) => {
     try {
       const serviceSid = await otpManager.createServiceSID("Test", "4");
       console.log("Service SID created:", serviceSid);
@@ -24,7 +24,7 @@ module.exports=
       throw new Error("Failed to generate Service SID");
     }
   },
-  logIn: async (req, res) => {
+logIn: async (req, res) => {
   try {
     const schema = Joi.object({
       email: Joi.string()
@@ -66,7 +66,7 @@ module.exports=
     return res.status(500).json({ message: "Something went wrong" });
   }
 },
-    profileCreated:async(req,res) =>
+profileCreated:async(req,res) =>
     {
         try{
         const schema=Joi.object({
@@ -112,7 +112,7 @@ module.exports=
         return res.status(500).json({message:"ERROR"})
     }
     },
-    editProfile: async (req, res) => {
+editProfile: async (req, res) => {
   try {
     console.log("Checking request...");
 
@@ -129,7 +129,7 @@ module.exports=
 
     const { firstName, lastName, email, phoneNumber } = req.body;
 
-    const profile = await Models.userModel.findOne({ where: { id:id} });
+    const profile = await Models.userModel.findAll({ where: { id:id} });
 
     if (!profile) {
       return res.status(404).json({ message: "User not found!" });
