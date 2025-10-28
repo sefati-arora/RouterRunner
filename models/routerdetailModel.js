@@ -62,6 +62,32 @@ module.exports=(Sequelize,sequelize,DataTypes) =>
             {
                 type:DataTypes.STRING(225),
                 allowNull:true
+            },
+            orderKey:
+            {
+                type:DataTypes.INTEGER,
+                allowNull:true,
+                defaultValue: 0
+            },
+            dateTo:
+            {
+                type:DataTypes.STRING(225),
+                allowNull:true
+            },
+            dateFrom:
+            {
+              type:DataTypes.STRING(225),
+              allowNull:true
+            },
+            time:
+            {
+                type:DataTypes.STRING(225),
+                allowNull:true
+            },
+            date:
+            {
+               type:DataTypes.STRING(225),
+              allowNull:true
             }
         },
         {

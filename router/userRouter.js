@@ -20,5 +20,6 @@ Router.post('/task',authentication,adminController.task),
 Router.post('/editfaq',authentication,adminController.editfaq),
 Router.post('/clearfaq',authentication,adminController.clearfaq),
 Router.post('/editTask',authentication,adminController.editTask),
-Router.post('/clearTask',authentication,adminController.clearTask)
+Router.post('/clearTask',authentication,adminController.clearTask),
+Router.post('/report',authentication,apiController.report)
 module.exports=Router;
