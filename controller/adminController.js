@@ -1,0 +1,48 @@
+const Joi=require("joi");
+const Models=require('../models/index')
+const helper=require('../helper/validation')
+
+module.exports=
+{
+    faq:async(req ,res) =>
+    {
+        try
+        {
+           const schema=Joi.object(
+            {
+                question:Joi.string().required(),
+                answer:Joi.string().required()
+            })
+            const payload=await helper.validationJoi(schema,req.body);
+           const user=await Models.faqModel.create({
+            question:payload.question,
+            answer:payload.answer
+           });
+           return res.status(200).json({message:"DATA ENTER",user})
+        }
+        catch(error)
+        {
+            console.log(error);
+            return res.status(500).json({message:"ERROR"})
+        }
+    },
+    task:async(req,res) =>
+    {
+        try
+        {
+           const schema=Joi.object({
+            title:Joi.string().required()
+           });
+           const payload=await helper.validationJoi(schema,req.body);
+           const user=await Models.taskModel.create({
+             title:payload.title
+           })
+           return res.status(200).json({message:"DATA ENTER",user})
+        }
+        catch(error)
+        {
+            console.log(error);
+            return res.status(500).json({message:"ERROR"})
+        }
+    }
+}
