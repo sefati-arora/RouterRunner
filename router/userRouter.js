@@ -18,5 +18,7 @@ Router.get('/getfaq',authentication,apiController.getfaq),
 Router.post('/router',authentication,apiController.router),
 Router.post('/task',authentication,adminController.task),
 Router.post('/editfaq',authentication,adminController.editfaq),
-Router.post('/clearfaq',authentication,adminController.clearfaq)
+Router.post('/clearfaq',authentication,adminController.clearfaq),
+Router.post('/editTask',authentication,adminController.editTask),
+Router.post('/clearTask',authentication,adminController.clearTask)
 module.exports=Router;
